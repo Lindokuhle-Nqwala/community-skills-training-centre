@@ -1,0 +1,14 @@
+<div class="container">
+    <h1>Course Created Successfully</h1>
+
+    <div class="course-card">
+        <h2><%= course.name %></h2>
+        <p><%= course.description %></p>
+        <span class="fee">R<%= course.fee %></span>
+    </div>
+
+    <div class="button-group">
+        <a href="/courses" class="button">View All Courses</a>
+        <a href="/courses/create" class="button">Add Another Course</a>
+    </div>
+</div>

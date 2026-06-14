@@ -1,0 +1,13 @@
+# .gitignore
+
+# Environment variables — never commit this
+.env
+
+# SQLite database file
+*.sqlite
+
+# Node modules
+node_modules/
+
+# Jest coverage reports
+coverage/

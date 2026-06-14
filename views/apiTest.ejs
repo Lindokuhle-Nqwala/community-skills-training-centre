@@ -1,0 +1,67 @@
+<div class="container py-4">
+    <h1 class="mb-4">API Test Console</h1>
+
+    <div class="row gy-3 mb-4">
+        <div class="col-12 col-md-6">
+            <button class="btn btn-primary w-100" onclick="fetchCourses()">
+                GET /api/courses
+            </button>
+        </div>
+        <div class="col-12 col-md-6">
+            <button class="btn btn-secondary w-100" onclick="fetchStats()">
+                GET /api/stats
+            </button>
+        </div>
+        <div class="col-12 col-md-6">
+            <div class="input-group">
+                <input id="courseId" type="number" class="form-control" placeholder="Course ID">
+                <button class="btn btn-outline-primary" onclick="fetchCourseById()">
+                    GET /api/courses/:id
+                </button>
+            </div>
+        </div>
+        <div class="col-12 col-md-6">
+            <div class="input-group">
+                <input id="countryName" type="text" class="form-control" placeholder="e.g. South Africa">
+                <button class="btn btn-outline-success" onclick="fetchCountry()">
+                    GET /api/country/:name
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <h5>Response:</h5>
+    <pre id="output"
+        style="background:#1e1e1e; color:#d4d4d4; padding:20px; border-radius:6px; min-height:160px; overflow-x:auto;">
+Waiting for request...</pre>
+</div>
+
+<script>
+    function display(data) {
+        document.getElementById("output").textContent = JSON.stringify(data, null, 2);
+    }
+
+    async function fetchCourses() {
+        const res = await fetch("/api/courses");
+        display(await res.json());
+    }
+
+    async function fetchStats() {
+        const res = await fetch("/api/stats");
+        display(await res.json());
+    }
+
+    async function fetchCourseById() {
+        const id = document.getElementById("courseId").value;
+        if (!id) return display({ error: "Please enter a course ID" });
+        const res = await fetch(`/api/courses/${id}`);
+        display(await res.json());
+    }
+
+    async function fetchCountry() {
+        const name = document.getElementById("countryName").value;
+        if (!name) return display({ error: "Please enter a country name" });
+        const res = await fetch(`/api/country/${encodeURIComponent(name)}`);
+        display(await res.json());
+    }
+</script>

@@ -1,0 +1,42 @@
+<div class="container py-4" style="max-width: 600px;">
+    <h1 class="mb-4">Add New Course</h1>
+
+    <% if (errors && errors.length > 0) { %>
+        <ul class="errors mb-4">
+            <% errors.forEach(function(error) { %>
+                <li><%= error %></li>
+            <% }); %>
+        </ul>
+    <% } %>
+
+    <form id="courseForm" action="/courses/create" method="POST" novalidate>
+        <div class="form-group mb-3">
+            <label for="name" class="form-label fw-bold">Course Name</label>
+            <input id="name" type="text" name="name"
+                class="form-control"
+                value="<%= oldInput.name || '' %>"
+                placeholder="e.g. Web Development">
+            <div class="invalid-feedback" id="nameError"></div>
+        </div>
+
+        <div class="form-group mb-3">
+            <label for="fee" class="form-label fw-bold">Fee (R)</label>
+            <input id="fee" type="number" name="fee"
+                class="form-control"
+                value="<%= oldInput.fee || '' %>"
+                placeholder="e.g. 500">
+            <div class="invalid-feedback" id="feeError"></div>
+        </div>
+
+        <div class="form-group mb-4">
+            <label for="description" class="form-label fw-bold">Description</label>
+            <input id="description" type="text" name="description"
+                class="form-control"
+                value="<%= oldInput.description || '' %>"
+                placeholder="e.g. Learn HTML, CSS and JavaScript">
+            <div class="invalid-feedback" id="descriptionError"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Create Course</button>
+    </form>
+</div>
